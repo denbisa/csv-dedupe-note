@@ -10,21 +10,18 @@ one short Node program, standard library only, zero dependencies.
 
 ## Approach
 
-`main.mjs` scans the `.in` CSV under `/input` exactly once. The header
-row passes through untouched. Every later row is probed against a
-single `Set`; the first sighting is kept in place, exact repeats are
-dropped, and CRLF endings are normalised. The surviving rows land in
-`/output/<id>.out` with one trailing newline. `main.ts` is the
-entrypoint that hands the judge this program's text via
-`/output/entry.txt`. For local runs, `MAKEFUN_INPUT_DIR` and
-`MAKEFUN_OUTPUT_DIR` replace the two fixed directories.
+`main.mjs` reads each `.in` CSV under `/input` in one pass. The header
+passes through untouched; every later row gets exactly one `Set`
+probe, so first sightings stay in place and exact repeats drop out.
+CRLF endings are normalised, one trailing empty line is ignored, and
+survivors land in `/output/<id>.out` with a final newline. `main.ts`
+hands the judge this program's text via `/output/entry.txt`.
 
 ## Try it
 
 ```sh
-mkdir -p in out && printf 'a,b\n1,2\n1,2\n' > in/data.in
-MAKEFUN_INPUT_DIR=in MAKEFUN_OUTPUT_DIR=out node main.mjs
-cat out/data.out
+printf 'a,b\n1,2\n1,2\n' > /input/data.in
+node main.mjs && cat /output/data.out
 ```
 
 Licensed MIT; see `LICENSE`.
